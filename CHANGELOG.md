@@ -1,5 +1,21 @@
 # MAX Mod 26.42.0 RS
 
+## V4 — 28 ноября 2026
+
+Обновление MAX 26.42.0 RS V4 (сборка 6936): исправлена отправка и входящая расшифровка E2E-медиа и работа исторических обычных вложений в смешанных чатах, устранена ошибка видеозвонков и E2E-звонков (`WebRTC`), исправлен счётчик непрочитанных и свайп-действия в списке чатов, разрешено собственное удаление чата при активном `antiDelete`, восстановлен множественный выбор и удаление чатов (F37), исправлено скрытие клавиатуры на Android 13–15 и закрытие панели медиа при скролле, добавлен `MicLeveler` AGC для записи звонков, возвращено удаление чата в долгий тап (`chatPeekEnabled=false` по умолчанию) и восстановлены всплывающие уведомления (heads-up).
+
+**Исправлено и улучшено**
+- Отправка, входящая расшифровка E2E-медиа и смешанные чаты: исправлен порядок аргументов в `y0n.l` → `V6MediaHooks.rewriteOutgoingWireAttach`, обновлены 6936 reflection-поля токенов видео (`extractWireTokenString`, `Lje0;->o`, `Lfe0;->n`), вызов `V6MediaHooks.prepareOutgoingWireCaption` в `c1/onc.smali::v` перенесён строго до `E2EPendingMessages.processOutgoing`, исправлена расшифровка при `serverMsgId != localMsgId`, `resolveSenderLocalUiPath`, fallback для R8-обфусцированного `OneTimeWorkRequest$Builder`, а в `V6MediaHooks` добавлена проверка `isProtectedAttachEvidence` для штатного открытия прежних обычных вложений в смешанных E2E-чатах
+- Видеозвонки и E2E-звонки (`WebRTC`): исправлены дескрипторы `MediaStreamTrack.f()Z`/`g(Z)V` и `RtpSender.f(MediaStreamTrack)V` в `CallCapability6`/`CallSession6` (`classes5.dex`), устранявшие `NoSuchMethodError` на базе `6936`
+- Счётчик непрочитанных и свайп-действия: добавлен журнал прочтения `ModReadLedgerGate` (`c3/zhg.smali` + `c1/i94.smali`), исправлен SQLite-подсчёт непрочитанных с учётом удалённых сообщений в `c3/y3c.smali`, обновлены 6936 ID свайп-действий (`markRead`, `pin`/`unpin`, `mute`/`unmute`) с `armForceReadOnce`
+- Удаление чата пользователем при `antiDelete`: снята блокировка собственного удаления чата (`c3/j1i.smali` и `c3/sh3.smali` оставлены стоковыми) при полном сохранении защиты от удалённого удаления чатов и сообщений (`di3`/`y5k`/`gn3`)
+- Скрытие клавиатуры и панели медиа при прокрутке: убрана мутация фокуса `RecyclerView` до `hideSoftInputFromWindow`, закрытие панели стикеров/эмодзи переведено на штатный `Ln1c.u1` с проверкой `rdb.o == true` и видимости `rdb.b`
+- Баланс громкости при записи звонков: добавлен lock-free `CallAudioPipeline$MicLeveler` (48 кГц, без аллокаций, DC-фильтр, целевой уровень `-11.0 dBFS`, усиление до `+12 дБ`, шумовой гейт `-48..-42 dBFS`, `softLimit`)
+- Множественный выбор и долгий тап по чату (F37): исправлены `ArchiveSelectionNative`, `c1/eza.smali` (`bottomBarLimit`/`overflowIndex`) и `ArchiveRefreshNative`/`ArchiveScopeNative` для работы панели выделения и кнопки «Удалить», добавлена кнопка «Удалить чат» в `ModChatPeek`, а `chatPeekEnabled` по умолчанию выключен (`false`)
+- Всплывающие уведомления (heads-up): `IMPORTANCE_HIGH` для `ru.oneme.app.inapp.2`, снятие блокировки в `Lsbc.v()`, `ModNotifHeadsUp` (`.high_v1` и однократный запрос `POST_NOTIFICATIONS` на SDK ≥ 33) и обновление `ModCustomSounds` (`comments`, бейджи, `VISIBILITY_PUBLIC`)
+
+---
+
 ## V3 — 28 ноября 2026
 
 Обновление MAX 26.42.0 RS V3 (сборка 6936): повышена надёжность антиудаления после перезапуска, исправлена стабильность и перетаскивание плавающих кнопок в чате, доработано точное скрытие клавиатуры при скролле и подтверждена полная поддержка E2E для 5 типов вложений и звонков 1:1.
