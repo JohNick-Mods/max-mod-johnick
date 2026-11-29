@@ -1,6 +1,26 @@
 # MAX Mod 26.42.0 RS
 
-## V4 — 28 ноября 2026
+## V5 — 29 ноября 2026
+
+Обновление MAX 26.42.0 RS V5 (сборка 6936), включающее **все изменения V4** и три критических исправления: починен автоустановщик APK (обновление и откат), исправлено скрытие «MAX для бизнеса» в Настройках и полностью восстановлен «Локальный архив» (F37).
+
+**Исправлено в V5**
+- Автоустановщик APK (`UpdateChecker.java`): сохранение загруженного APK в `cache/upload`, формирование прямого `FileProvider` URI `content://<pkg>.provider/upload/<encoded>` без вызова R8-сжатого `FileProvider.getUriForFile`, а также проверка `canRequestPackageInstalls()` с переходом в `ACTION_MANAGE_UNKNOWN_APP_SOURCES` (исправляет и обновление, и откат)
+- Скрытие «MAX для бизнеса» в Настройках (`ModJunkFilter.java`): добавлена фильтрация строки `0x7f110819` (`oneme_settings_max_for_business`) при включённом тумблере «Скрыть "MAX для бизнеса"» (`hideBusinessPromo`) или мастере «Скрыть мусорные папки» (`hideJunkFolders`)
+- Локальный архив (F37): устранены `"(?)"` во вкладках папок (`ArchiveServerKey.fromModel` для «Избранного» с `serverId != 0`, `ArchiveServerNative.resolve` и `v98.smali` без `null` continuation), восстановлена кнопка «Архив» в тулбаре даже при включённом `hideArchive`, устранён пустой список чатов с вечным спиннером (`ArchiveBoundaryNative`/`ArchiveLoaderNative` не роняют корутинный канал `AsyncChatsListLoader`, корректный `AccountSwitchGuard` owner binding и `candidateMode`)
+
+**Вошло из V4**
+- Отправка, входящая расшифровка E2E-медиа и смешанные чаты: исправлен порядок аргументов `y0n.l` → `V6MediaHooks.rewriteOutgoingWireAttach`, обновлены 6936 reflection-поля токенов видео, вызов `prepareOutgoingWireCaption` в `c1/onc.smali::v` перенесён до `E2EPendingMessages.processOutgoing`, исправлена расшифровка при `serverMsgId != localMsgId`, `resolveSenderLocalUiPath` и открытие прежних обычных вложений в смешанных E2E-чатах
+- Видеозвонки и E2E-звонки (`WebRTC`): исправлены дескрипторы `MediaStreamTrack.f()Z`/`g(Z)V` и `RtpSender.f(MediaStreamTrack)V` в `classes5.dex` под базу `6936`
+- Счётчик непрочитанных, свайп-действия и удаление чата при `antiDelete`: добавлен `ModReadLedgerGate`, исправлен подсчёт непрочитанных в `c3/y3c.smali`, обновлены 6936 ID свайп-действий (`markRead`/`pin`/`mute`) и разрешено собственное удаление чата пользователем
+- Скрытие клавиатуры и панели медиа при прокрутке: исправлено скрытие мягкой клавиатуры на Android 13–15 и закрытие панели стикеров/эмодзи через `Ln1c.u1`
+- Баланс громкости при записи звонков: добавлен lock-free `CallAudioPipeline$MicLeveler` (48 кГц, целевой уровень `-11.0 dBFS`, до `+12 дБ`, шумовой гейт, `softLimit`)
+- Множественный выбор и долгий тап по чату (F37): исправлены `ArchiveSelectionNative`, `c1/eza.smali` и `ArchiveRefreshNative`/`ArchiveScopeNative`, добавлено удаление чата в `ModChatPeek`, а `chatPeekEnabled` по умолчанию выключен (`false`)
+- Всплывающие уведомления (heads-up): `IMPORTANCE_HIGH` для `inapp.2`, снятие блокировки в `Lsbc.v()`, `ModNotifHeadsUp` (`.high_v1` + `POST_NOTIFICATIONS` на SDK ≥ 33) и обновление `ModCustomSounds`
+
+---
+
+## V4 — 28 ноября 2026 (вошло в V5)
 
 Обновление MAX 26.42.0 RS V4 (сборка 6936): исправлена отправка и входящая расшифровка E2E-медиа и работа исторических обычных вложений в смешанных чатах, устранена ошибка видеозвонков и E2E-звонков (`WebRTC`), исправлен счётчик непрочитанных и свайп-действия в списке чатов, разрешено собственное удаление чата при активном `antiDelete`, восстановлен множественный выбор и удаление чатов (F37), исправлено скрытие клавиатуры на Android 13–15 и закрытие панели медиа при скролле, добавлен `MicLeveler` AGC для записи звонков, возвращено удаление чата в долгий тап (`chatPeekEnabled=false` по умолчанию) и восстановлены всплывающие уведомления (heads-up).
 

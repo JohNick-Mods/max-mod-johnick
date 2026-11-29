@@ -13,26 +13,21 @@
 
 ---
 
-## Описание версии **26.42.0 RS V4**
+## Описание версии **26.42.0 RS V5**
 
 ![MAX Mod 26.42.0 RS](./docs/promo/poster.png)
 
 🎬 [**Промо-видео 26.42.0 RS (MP4)**](https://github.com/JohNick-Mods/max-mod-johnick/releases/download/v26.42.0.1/MAX_26.42.0_RS_V1_Promo.mp4) · 📄 [**Полный PDF-каталог**](https://github.com/JohNick-Mods/max-mod-johnick/releases/download/v26.42.0.1/MAX_26.42.0_RS_V1_Promo.pdf) · 🖼️ [**17 карточек**](./docs/promo/CARDS.md) · 📱 [**Мобильный PDF**](./docs/promo/Mod_by_JohNick_26.42.0_V1_mobile.pdf)
 
-Дата выпуска: **28 ноября 2026**.
+Дата выпуска: **29 ноября 2026**.
 
-Обновление **MAX 26.42.0 RS V4** (сборка `6936`, 5-DEX архитектура):
-- **Исходящие и входящие E2E-медиа и смешанные чаты:** исправлен порядок аргументов `rewriteOutgoingWireAttach` в `y0n.l` (4 типа вложений), reflection-поля токенов видео, порядок вызова `prepareOutgoingWireCaption` до `E2EPendingMessages.processOutgoing` в `c1/onc.smali::v`, расшифровка при `serverMsgId != localMsgId` и `resolveSenderLocalUiPath`, а также добавлен fallback `isProtectedAttachEvidence` для прежних обычных вложений в смешанных E2E-чатах.
-- **Видеозвонки и E2E-звонки (`WebRTC`):** исправлены сигнатуры `MediaStreamTrack.f()Z`/`g(Z)V` и `RtpSender.f(MediaStreamTrack)V` в `classes5.dex` (`CallCapability6`/`CallSession6`), устранявшие `NoSuchMethodError` на базе `6936`.
-- **Счётчик непрочитанных, свайп-действия и удаление чата при `antiDelete`:** добавлен журнал прочтения `ModReadLedgerGate` (`zhg` + `i94`), исправлен подсчёт непрочитанных с учётом удалённых в `y3c`, обновлены ID свайп-действий (`markRead`/`pin`/`mute` с `armForceReadOnce`) и разрешено собственное удаление чата пользователем при активном `antiDelete`.
-- **Клавиатура и панель медиа при скролле:** исправлено скрытие мягкой клавиатуры на Android 13–15 (`hideSoftInputFromWindow` до `clearFocus`) и закрытие панели стикеров через `Ln1c.u1`.
-- **Запись звонков (`MicLeveler` AGC):** выравнивание громкости собственного микрофона до `-11.0 dBFS` (усиление до `+12 дБ`, шумовой гейт, `softLimit`, без аллокаций).
-- **Множественный выбор и долгий тап по чату (F37):** исправлены `ArchiveSelectionNative`, `c1/eza.smali` (`bottomBarLimit`/`overflowIndex`) и `ArchiveRefreshNative`/`ArchiveScopeNative` для панели выделения и кнопки «Удалить», добавлена кнопка «Удалить чат» в `ModChatPeek`, а `chatPeekEnabled` по умолчанию выключен (`false`).
-- **Всплывающие уведомления (heads-up):** `IMPORTANCE_HIGH` для `inapp.2`, снятие блокировки в `Lsbc.v()`, `ModNotifHeadsUp` (`.high_v1`, запрос `POST_NOTIFICATIONS` на Android 13+) и обновление `ModCustomSounds`.
+Обновление **MAX 26.42.0 RS V5** (сборка `6936`, 5-DEX архитектура) включает **все изменения V4** и три критических исправления:
+- **Автоустановщик APK (обновление и откат):** сохранение загруженного APK в `cache/upload`, прямой `FileProvider` URI `content://<pkg>.provider/upload/<encoded>` без вызова R8-сжатого `FileProvider.getUriForFile`, а также проверка `canRequestPackageInstalls()` с переходом в системные настройки.
+- **Скрытие «MAX для бизнеса» в Настройках:** добавлена фильтрация строки `0x7f110819` (`ModJunkFilter.java`) при включении «Скрыть "MAX для бизнеса"» (`hideBusinessPromo`) или «Скрыть мусорные папки» (`hideJunkFolders`).
+- **Локальный архив (F37):** устранены `"(?)"` во вкладках папок (`ArchiveServerKey.fromModel` для «Избранного» с `serverId != 0`, `ArchiveServerNative.resolve` и `v98.smali` без `null` continuation), восстановлена кнопка «Архив» в тулбаре даже при включённом `hideArchive`, устранён пустой список чатов с вечным спиннером (`ArchiveBoundaryNative`/`ArchiveLoaderNative` не роняют канал `AsyncChatsListLoader`, корректный `AccountSwitchGuard` owner binding и `candidateMode`).
+- **Все изменения V4:** отправка и расшифровка E2E-медиа и работа прежних вложений в смешанных чатах, исправление `WebRTC` видеозвонков и E2E-звонков, счётчик непрочитанных (`ModReadLedgerGate`) и свайп-действия, собственное удаление чата при `antiDelete`, множественный выбор и удаление чатов (F37), скрытие клавиатуры на Android 13–15 и панели медиа при скролле, `MicLeveler` AGC для записи звонков, удаление чата в долгом тапе (`chatPeekEnabled=false`) и всплывающие уведомления (heads-up).
 
-**Границы проверки:** `4/4` APK собраны и подписаны v2+v3 (`arm64`/`arm7`, основной и клон), `13/13` статических гейтов, `4/4` `check_apk_variant.py`, `e2e_preflight_gate_6936.py` и unit/DSP-тесты пройдены; живой AVD-прогон (API 34, `ru.oneme.app` + `ru.oneme.ap2`) подтвердил все 8 исправлений и E2E 5-медиа (`PHOTO`/`VIDEO`/`FILE`/`VOICE`/`TEXT`), `0` крашей/`VerifyError`/`NoSuchMethodError`, вердикт Carbon Critic — `GO`.
-
-Полный перечень изменений — в [CHANGELOG](./CHANGELOG.md) и [примечаниях к выпуску](./RELEASE_NOTES_v26.42.0.4.md). Обзорные материалы: [промо-видео (MP4)](https://github.com/JohNick-Mods/max-mod-johnick/releases/download/v26.42.0.1/MAX_26.42.0_RS_V1_Promo.mp4), [полный PDF-каталог](https://github.com/JohNick-Mods/max-mod-johnick/releases/download/v26.42.0.1/MAX_26.42.0_RS_V1_Promo.pdf), [постер](./docs/promo/poster.png), [17 карточек инфографики](./docs/promo/CARDS.md) и [мобильный PDF](./docs/promo/Mod_by_JohNick_26.42.0_V1_mobile.pdf).
+Полный перечень изменений — в [CHANGELOG](./CHANGELOG.md) и [примечаниях к выпуску](./RELEASE_NOTES_v26.42.0.5.md). Обзорные материалы: [промо-видео (MP4)](https://github.com/JohNick-Mods/max-mod-johnick/releases/download/v26.42.0.1/MAX_26.42.0_RS_V1_Promo.mp4), [полный PDF-каталог](https://github.com/JohNick-Mods/max-mod-johnick/releases/download/v26.42.0.1/MAX_26.42.0_RS_V1_Promo.pdf), [постер](./docs/promo/poster.png), [17 карточек инфографики](./docs/promo/CARDS.md) и [мобильный PDF](./docs/promo/Mod_by_JohNick_26.42.0_V1_mobile.pdf).
 
 **Базовый APK:** MAX 26.42.0 RS (сборка `6936`). Варианты `arm64`/`arm7` и основной/`clone` доступны в релизе.
 ### Какой APK выбрать
@@ -65,6 +60,6 @@
 
 ## История версий
 
-- **26.42.0 RS V4** — исправление отправки и входящей расшифровки E2E-медиа (включая смешанные чаты), WebRTC-дескрипторов видеозвонков и E2E-звонков, счётчика непрочитанных (`ModReadLedgerGate`) и свайп-действий, собственного удаления чата при `antiDelete`, множественного выбора и удаления чатов (F37), скрытия клавиатуры и панели медиа при скролле, `MicLeveler` AGC для записи звонков, кнопки «Удалить чат» в долгом тапе (`chatPeekEnabled=false` по умолчанию) и всплывающих уведомлений (heads-up).
+- **26.42.0 RS V5** — фикс автоустановщика APK (обновление/откат), скрытие «MAX для бизнеса» в Настройках, полная починка «Локального архива» (F37) и все исправления V4.
 
 Полная история — в [CHANGELOG](./CHANGELOG.md).
