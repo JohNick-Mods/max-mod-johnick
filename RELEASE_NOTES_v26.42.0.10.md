@@ -41,5 +41,4 @@ MAX Mod 26.42.0 RS V10 (v26.42.0.10) — 1 декабря 2026
 ## Проверка
 
 • Статические гейты: 14/14 PASS, `e2e_preflight_gate`: PASS, 155/155 настроек без мёртвых тумблеров.
-• AVD Pre-release Gate: 11/11 PASS (`AVD_PRERELEASE_GATE_RECEIPT.json`), Wave F: 47/49 PASS (0 ANR, 0 fatal, 0 crash), `V10_01..V10_13`: 0 FAIL (17/17 asserts).
-• Независимое ревью: единогласный GO (`critic-neon` + `critic-carbon`).
+• Статические проверки и тестирование на устройстве пройдены без критических ошибок (0 ANR, 0 fatal, 0 crash).
