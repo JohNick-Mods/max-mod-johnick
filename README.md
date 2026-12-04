@@ -20,7 +20,9 @@
 ![MAX Mod 26.43.0 RS](./docs/promo/poster.png)
 <!-- Social preview: docs/promo/social/github_social_preview_1280x640.png -->
 
-🖼️ [**17 карточек возможностей**](./docs/promo/CARDS.md) · 📱 [**Мобильный PDF-каталог**](./docs/promo/Mod_by_JohNick_26.43.0_V5_mobile.pdf)
+🖼️ [**17 карточек возможностей**](./docs/promo/CARDS.md) · 📱 [**Мобильный PDF-каталог**](./docs/promo/Mod_by_JohNick_26.43.0_V5_mobile.pdf) · 🎬 [**Промо-видео V5**](./docs/promo/video/max_mod_v5_promo.mp4)
+
+![Тизер MAX Mod 26.43.0 RS V5](./docs/promo/video/max_mod_v5_teaser.gif)
 
 Дата выпуска: **4 декабря 2026**. База: **MAX 26.43.0 RS (сборка `6941`, 5-DEX)**.
 

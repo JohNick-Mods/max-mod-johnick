@@ -38,3 +38,9 @@ MAX Mod 26.43.0 RS V5 (v26.43.0.5) — 4 декабря 2026
 Устанавливается поверх предыдущей версии без потери данных, чатов и настроек.
 
 > **Открытие ссылок `max.ru` из Telegram и других приложений (Android 12+):** если ссылки на каналы и группы открываются в браузере вместо MAX, включите домен `max.ru` в *Настройки Android → Приложения → MAX → Открывать по умолчанию → Поддерживаемые веб-адреса* (или через кнопку проверки ссылок в настройках мода).
+
+## 🎬 Промо и материалы
+
+- [Промо-видео V5 (MP4)](../../blob/main/docs/promo/video/max_mod_v5_promo.mp4) · [тизер (GIF)](../../blob/main/docs/promo/video/max_mod_v5_teaser.gif)
+- [17 карточек и форматы](../../blob/main/docs/promo/CARDS.md) ([Telegram](../../blob/main/docs/promo/social/telegram_1280x720.png) · [4PDA](../../blob/main/docs/promo/social/4pda_header_1200x400.png) · [GitHub Preview](../../blob/main/docs/promo/social/github_social_preview_1280x640.png))
+- [Исходники макетов (Figma)](../../blob/main/docs/promo/FIGMA_SOURCES.md)
